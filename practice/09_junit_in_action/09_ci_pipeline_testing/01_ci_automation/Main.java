@@ -1,8 +1,12 @@
-// ==============================================================================
-// @file: Main.java
-// @path: tracks/09_junit_in_action/09_ci_pipeline_testing/01_ci_automation/Main.java
-// @book: 《JUnit in Action 3판》(Cătălin Tudose 저, 제이펍)
-// ==============================================================================
+// ---
+// title: practice/09_junit_in_action/09_ci_pipeline_testing/01_ci_automation/Main.java
+// description: 《JUnit in Action 3판》(Cătălin Tudose 저, 제이펍)
+// authors: [coralstay]
+// license: AGPL-3.0-only
+// status: draft
+// created_date: '2026-11-12'
+// updated_date: '2026-11-12'
+// ---
 
 public class Main {
     public static boolean evaluatePipeline(boolean testsPass, boolean lintPass) {

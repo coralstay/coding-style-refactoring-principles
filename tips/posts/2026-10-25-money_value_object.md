@@ -1,30 +1,37 @@
 ---
-layout: post
 title: "TDD 삼각측량 및 화폐 값 객체 (Value Object)"
-date: 2026-10-25
-categories: [Software Engineering, Refactoring, Testing]
-tags: [java, clean-code, refactoring, tdd, architecture]
-environment:
-  os: "macOS 27.0.1 (Darwin 27.0.0 arm64)"
-  compiler: "Apple Clang++ (C++17/20) / OpenJDK 25 LTS / Node.js LTS / Python 3.15"
-  std: "C++17/20, TS 7.x (ESNext 2026), Java 25 LTS, Python 3.15"
-  runtime: "Native Polyglot Dispatcher (scripts/run.sh)"
-complexity:
-  time: "O(1) ~ O(N) (단일 패스 순수 함수 연산)"
-  space: "O(1) ~ O(N) (읽기 전용 복사본 또는 레코드 인스턴스)"
-  best_case: "유효성 검증 즉시 통과 및 캐시된 결과 반환"
-  worst_case: "경계 조건 예외 발생 및 방어적 복사본 생성"
-academic_references:
-  canonical_paper: "Beck, K. (2002). Test-Driven Development: By Example. Addison-Wesley Professional."
-  ai_recommended_papers:
-    - title: "Fowler, M. (2018). Refactoring: Improving the Design of Existing Code (2nd Ed)."
-    - title: "Khorikov, V. (2020). Unit Testing Principles, Practices, and Patterns."
-    - title: "Feathers, M. (2004). Working Effectively with Legacy Code."
-verification:
-  status: "VERIFIED"
-  verified_at: "2026-10-25"
-  reviewer: "coralstay"
-  code_hash: "e3b0c44298fc"
+description: TDD 삼각측량으로 화폐 값 객체(Value Object)를 도출하는 과정을 소개하는 8대 얼개 블로그 포스트(snippets.py가 내보냄)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+labels: [java, clean-code, refactoring, tdd, architecture]
+created_date: '2026-10-25'
+updated_date: '2026-11-06'
+# 변환 전 블로그 프런트매터에서 옮기지 못한 정보(버리지 않고 주석으로 보존)
+# layout: post
+# date: 2026-10-25
+# categories: [Software Engineering, Refactoring, Testing]
+# environment:
+#   os: "macOS 27.0.1 (Darwin 27.0.0 arm64)"
+#   compiler: "Apple Clang++ (C++17/20) / OpenJDK 25 LTS / Node.js LTS / Python 3.15"
+#   std: "C++17/20, TS 7.x (ESNext 2026), Java 25 LTS, Python 3.15"
+#   runtime: "Native Polyglot Dispatcher (scripts/run.sh)"
+# complexity:
+#   time: "O(1) ~ O(N) (단일 패스 순수 함수 연산)"
+#   space: "O(1) ~ O(N) (읽기 전용 복사본 또는 레코드 인스턴스)"
+#   best_case: "유효성 검증 즉시 통과 및 캐시된 결과 반환"
+#   worst_case: "경계 조건 예외 발생 및 방어적 복사본 생성"
+# academic_references:
+#   canonical_paper: "Beck, K. (2002). Test-Driven Development: By Example. Addison-Wesley Professional."
+#   ai_recommended_papers:
+#     - title: "Fowler, M. (2018). Refactoring: Improving the Design of Existing Code (2nd Ed)."
+#     - title: "Khorikov, V. (2020). Unit Testing Principles, Practices, and Patterns."
+#     - title: "Feathers, M. (2004). Working Effectively with Legacy Code."
+# verification:
+#   status: "VERIFIED"
+#   verified_at: "2026-10-25"
+#   reviewer: "coralstay"
+#   code_hash: "e3b0c44298fc"
 ---
 
 # 📖 TDD 삼각측량 및 화폐 값 객체 (Value Object)

@@ -1,3 +1,13 @@
+---
+title: practice/02_good_code_bad_code/06_predictable_code/6.4_dont_modify_input_params/PITFALLS.md
+description: 《굿 코드, 배드 코드》(Tom Long 저, 위키북스)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-12'
+updated_date: '2026-11-12'
+---
+
 # ⚠️ 02_good_code_bad_code — 06_predictable_code / 6.4_dont_modify_input_params Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

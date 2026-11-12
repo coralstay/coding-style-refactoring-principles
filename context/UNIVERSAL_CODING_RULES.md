@@ -1,3 +1,12 @@
+---
+title: UNIVERSAL_CODING_RULES
+description: 9대 명저 기반으로 코드 품질·단위 테스트·리팩터링·레거시 원칙을 정리한, AI 코딩 어시스턴트 주입용 범용 지침
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 📜 Universal Coding, Refactoring & Testing Guidelines
 ### (소프트웨어 엔지니어링 9대 명저 기반 범용 AI 어시스턴트 지침)
 

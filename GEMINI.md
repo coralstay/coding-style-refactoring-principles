@@ -1,3 +1,12 @@
+---
+title: GEMINI
+description: Gemini 어시스턴트가 이 저장소에서 지킬 언어 버전, 테스트·리팩터링 지침, 실습 워크플로우
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # Coding-Style, Refactoring & Testing Principles — Gemini Assistant Instructions
 
 본 저장소에서 Gemini 어시스턴트는 다음 엔지니어링 표준을 엄격히 준수합니다:

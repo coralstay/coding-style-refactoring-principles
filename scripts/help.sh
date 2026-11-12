@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# ---
+# title: help
+# description: locate·run·test·메타데이터 생성 등 주요 스크립트 명령어를 한 화면에 출력하는 치트시트
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 # ==============================================================================
 # Coding-style-refactoring-principles 빠른 명령어 치트시트 (Cheat Sheet)
 # ==============================================================================

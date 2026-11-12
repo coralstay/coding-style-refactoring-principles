@@ -1,3 +1,13 @@
+---
+title: practice/07_unit_testing/08_integration_testing/01_core_example/PITFALLS.md
+description: "《단위 테스트: 생산성과 품질을 위한 단위 테스트 원칙과 패턴》(Vladimir Khorikov 저, 에이콘)"
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-12'
+updated_date: '2026-11-12'
+---
+
 # ⚠️ 07_unit_testing — 08_integration_testing / 01_core_example Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

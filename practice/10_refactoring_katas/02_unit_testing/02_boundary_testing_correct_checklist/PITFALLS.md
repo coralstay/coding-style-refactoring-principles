@@ -1,3 +1,13 @@
+---
+title: practice/10_refactoring_katas/02_unit_testing/02_boundary_testing_correct_checklist/PITFALLS.md
+description: 《소프트웨어 공학 4대 도메인 실전 카타 뱅크》(4-File Formula)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-12'
+updated_date: '2026-11-12'
+---
+
 # ⚠️ 10_refactoring_katas — 02_unit_testing / 02_boundary_testing_correct_checklist Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

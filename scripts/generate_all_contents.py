@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_all_contents
+# description: contents_data 모듈의 ITEMS로 tracks/ 아래 README·main·test 스캐폴드를 만들고 4개 언어 구문을 전수 검증하는 생성기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 9 Software Engineering Classics All-Book Scaffold & Exercise Generator
 `stoneCpp` 모델을 계승하여 9대 명저 162개 전 챕터의 실습 예제(README, main, test)를 전수 생성하고 검증합니다.
@@ -17,7 +26,7 @@ from collections import defaultdict
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRACKS_DIR = os.path.join(ROOT_DIR, "tracks")
 
-CONTENT_MODULES = [
+CONTENT_MODULES = [  # ---- 1
     "contents_data.content01_code_complete",
     "contents_data.content02_good_code",
     "contents_data.content03_refactoring2",
@@ -54,7 +63,7 @@ def get_file_names(lang: str):
     elif lang == "java":
         return "Main.java", "Test.java", "java"
     elif lang == "py":
-        return "main.py", "test_main.py", "python"
+        return "main.py", "test_main.py", "python"  # ---- 2
     return "main.txt", "test.txt", "text"
 
 
@@ -136,7 +145,7 @@ def generate_all(force: bool = False):
             f.write(make_readme(item))
 
         # main.*
-        if force or not os.path.exists(main_path):
+        if force or not os.path.exists(main_path):  # ---- 3
             with open(main_path, "w", encoding="utf-8") as f:
                 f.write(item["target_code"])
 
@@ -192,7 +201,7 @@ def verify_all():
                     tf_path = tf.name
                 node_bin = shutil.which("node") or "/opt/homebrew/bin/node"
                 ts_node_bin = "/opt/homebrew/bin/ts-node" if os.path.exists("/opt/homebrew/bin/ts-node") else (shutil.which("ts-node") or "ts-node")
-                cmd = [node_bin, ts_node_bin, "--transpile-only", tf_path] if os.path.exists(ts_node_bin) else ["ts-node", "--transpile-only", tf_path]
+                cmd = [node_bin, ts_node_bin, "--transpile-only", tf_path] if os.path.exists(ts_node_bin) else ["ts-node", "--transpile-only", tf_path]  # ---- 4
                 res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
                 os.remove(tf_path)
                 if res.returncode != 0: raise RuntimeError(res.stderr)
@@ -240,3 +249,16 @@ if __name__ == "__main__":
         verify_all()
     else:
         generate_all(force=args.force)
+
+# ======== 노트 ========
+# 1 데이터 모듈은 scripts/ 안의 contents_data 패키지
+#   설명: load_all_items 가 scripts/ 를 sys.path 에 넣고 contents_data.content01~09 모듈의 ITEMS 를 모은다. import 에 실패한 모듈은 오류만 찍고 건너뛰므로 그 도서의 카타가 조용히 빠진다.
+#   관련: scripts/validate_content_data.py (--compile 이 이 스크립트의 --verify 를 부른다)
+# 2 언어별 파일 이름 규칙
+#   설명: cpp·ts 는 main.* / test.*, java 는 Main.java / Test.java, py 는 main.py / test_main.py 다. 파이썬만 test_main.py 인 점이 다른 생성기(generate_missing_content_katas.py 의 test.py)와 다르다.
+#   관련: scripts/generate_missing_content_katas.py, scripts/validate_content_data.py
+# 3 README 는 항상, 코드는 --force 일 때만
+#   설명: README.md 는 매번 다시 쓰고 main.*·test.* 는 이미 있으면 보존한다. 사용자가 손으로 고친 실습 코드를 지키려는 구조다.
+# 4 TypeScript 는 타입 검사를 하지 않는다
+#   설명: ts-node --transpile-only 로 실행하므로 타입 오류는 못 잡고 변환·실행 오류만 잡는다. 같은 verify 에서 C++ 는 g++ -fsyntax-only, 파이썬은 py_compile, 자바는 Main.java 로 저장해 javac 한다. 모두 target_code 만 보며 test_code 는 검증하지 않는다.
+#   개념: transpile-only

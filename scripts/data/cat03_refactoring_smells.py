@@ -1,4 +1,13 @@
 # -*- coding: utf-8 -*-
+# ---
+# title: cat03_refactoring_smells
+# description: 도메인 3 리팩터링 메커니즘·코드 악취 카타 데이터(Fowler 리팩터링 2판 기반)
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Domain 3: 리팩터링 메커니즘 & 코드 악취 (Refactoring Mechanics)
 기반 도서: 《리팩터링 2판 (Martin Fowler)》

@@ -1,3 +1,12 @@
+---
+title: AGENTS
+description: AI 페어 프로그래밍 에이전트가 따를 프로젝트 목적·실습 폐쇄 루프·응답 원칙과 에이전트 메모리
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # AI Pair-Programming Guidelines & Agent Memory
 
 ## 🎯 1. 프로젝트 목적 및 핵심 워크플로우

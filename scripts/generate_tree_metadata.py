@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_tree_metadata
+# description: contents-overview-tocs.md를 파싱해 9대 명저 목차 트리를 만들고 tracks/ 카타와 대조해 docs/TREE_METADATA의 JSON·Markdown으로 내보내는 생성기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 🌳 9대 명저 전수 트리 메타데이터 생성 엔진 (Tree Metadata Generator)
 - 원본 OCR 캐시(`docs/.ocr-cache/`) 및 무축약 목차(`contents-overview-tocs.md`)를 전수 파싱
@@ -15,7 +24,7 @@ import re
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOC_MD_PATH = os.path.join(REPO_ROOT, "contents-overview-tocs.md")
+TOC_MD_PATH = os.path.join(REPO_ROOT, "contents-overview-tocs.md")  # ---- 1
 OCR_CACHE_DIR = os.path.join(REPO_ROOT, "docs", ".ocr-cache")
 OUTPUT_JSON_PATH = os.path.join(REPO_ROOT, "docs", "TREE_METADATA.json")
 OUTPUT_MD_PATH = os.path.join(REPO_ROOT, "docs", "TREE_METADATA.md")
@@ -159,7 +168,7 @@ def scan_existing_katas():
         return katas
         
     for root, dirs, files in os.walk(TRACKS_DIR):
-        has_code = any(f in files for f in ["Main.java", "main.cpp", "main.ts", "main.py"])
+        has_code = any(f in files for f in ["Main.java", "main.cpp", "main.ts", "main.py"])  # ---- 2
         if has_code:
             rel = os.path.relpath(root, REPO_ROOT)
             parts = rel.split(os.sep)
@@ -185,7 +194,7 @@ def parse_master_toc():
         
     existing_katas = scan_existing_katas()
     
-    book_splits = re.split(r"\n### (Book \d+\..*?)\n", text)
+    book_splits = re.split(r"\n### (Book \d+\..*?)\n", text)  # ---- 3
     books = []
     flat_nodes = []
     
@@ -429,7 +438,7 @@ def parse_master_toc():
     return {
         "metadata": {
             "title": "소프트웨어 품질·리팩터링·단위 테스트 9대 명저 전수 트리 메타데이터 (Tree Metadata)",
-            "generated_at": datetime.datetime.now().isoformat(),
+            "generated_at": datetime.datetime.now().isoformat(),  # ---- 4
             "architecture": "StoneCpp Hierarchical Scaffold Architecture",
             "stats": total_stats,
             "runtimes": {
@@ -557,3 +566,14 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# ======== 노트 ========
+# 1 입력은 저장소 루트의 목차 마크다운
+#   설명: 트리는 contents-overview-tocs.md 를 파싱해서 만든다. 이 파일이 없으면 parse_master_toc 의 open 에서 FileNotFoundError 가 난다. 출력은 docs/TREE_METADATA.json 과 .md 이고 locate.py·validate_content_data.py 가 읽는다.
+#   관련: scripts/locate.py, scripts/validate_content_data.py
+# 2 폴더에 main 파일이 있으면 카타
+#   설명: tracks/ 를 걸어 Main.java·main.cpp·main.ts·main.py 중 하나가 있는 폴더를 실행 가능 카타로 센다. 테스트 파일이나 README 유무는 보지 않는다.
+# 3 목차 형식에 묶인 파서
+#   설명: `### Book N.` 로 시작하는 줄을 기준으로 책 단위로 쪼갠다. 목차 마크다운의 제목 형식이 바뀌면 책이 하나도 잡히지 않을 수 있다.
+# 4 실행할 때마다 값이 바뀐다
+#   설명: generated_at 에 현재 시각이 들어가므로 내용이 같아도 JSON 이 매번 달라진다.

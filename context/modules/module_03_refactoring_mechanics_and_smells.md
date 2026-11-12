@@ -1,3 +1,12 @@
+---
+title: module_03_refactoring_mechanics_and_smells
+description: 리팩터링 절차와 코드 악취별 처방을 정리한 심화 컨텍스트(Fowler 리팩터링 2판 기반)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # Module 03: Refactoring Mechanics & Code Smells
 *(Deep-dive context based on "Refactoring 2nd Edition (Martin Fowler)")*
 

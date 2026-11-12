@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_katas
+# description: scripts/data의 ITEMS로 practice/10_refactoring_katas 아래 README·bad_code·good_code·test 카타를 만들고 C++17 구문을 검증하는 생성기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Coding-style-refactoring-principles Kata & Scaffold Generator
 `stoneCpp`의 파이프라인을 계승하여 4대 도메인 16개 핵심 역량의 실습 카타(README, bad_code, good_code, test)를 자동 생성 및 검증합니다.
@@ -14,7 +23,7 @@ import sys
 import tempfile
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PRACTICES_DIR = os.path.join(ROOT_DIR, "practice", "10_refactoring_katas")
+PRACTICES_DIR = os.path.join(ROOT_DIR, "practice", "10_refactoring_katas")  # ---- 1
 
 DATA_MODULES = [
     "data.cat01_code_quality",
@@ -35,7 +44,7 @@ def load_all_items():
             mod = importlib.import_module(mod_name)
             items = getattr(mod, "ITEMS", [])
             all_items.extend(items)
-        except ModuleNotFoundError as e:
+        except ModuleNotFoundError as e:  # ---- 2
             print(f"[Warning] Failed to import {mod_name}: {e}")
     return all_items
 
@@ -125,7 +134,7 @@ def generate_katas(force: bool = False):
             f.write(make_readme(item))
 
         # 2. bad_code.cpp
-        if force or not os.path.exists(bad_path):
+        if force or not os.path.exists(bad_path):  # ---- 3
             with open(bad_path, "w", encoding="utf-8") as f:
                 f.write(f"// [실습 시작용 베이스 코드]\n// README.md의 문제점을 분석하고 직접 good_code.cpp 형태로 리팩터링해보세요.\n\n{item['bad_code']}")
 
@@ -165,7 +174,7 @@ def verify_katas():
 
     for item in items:
         name = f"{item['section_dir']}/{item['num']}_{item['slug']}"
-        source = f"{item['good_code']}\n\nint main() {{ return 0; }}\n"
+        source = f"{item['good_code']}\n\nint main() {{ return 0; }}\n"  # ---- 4
 
         with tempfile.NamedTemporaryFile(suffix=".cpp", mode="w", delete=False) as tf:
             tf.write(source)
@@ -205,3 +214,15 @@ if __name__ == "__main__":
         verify_katas()
     else:
         generate_katas(force=args.force)
+
+# ======== 노트 ========
+# 1 출력 위치는 practice/ 아래
+#   설명: 카타를 practice/10_refactoring_katas/<도메인>/<번호_슬러그>/ 에 쓴다. 이 폴더의 README.md 와 색인 README.md 는 실행할 때마다 덮어쓴다.
+#   관련: scripts/data/
+# 2 데이터 모듈이 없으면 경고만
+#   설명: DATA_MODULES 중 import 에 실패한 모듈은 경고만 찍고 건너뛴다. 그 모듈의 카타는 조용히 빠지고 종료 코드도 그대로다. ModuleNotFoundError 외의 예외(문법 오류 등)는 잡지 않아 그대로 터진다.
+# 3 사용자가 고친 코드는 보호
+#   설명: bad_code.cpp 는 존재하면 --force 가 없을 때 쓰지 않는다. good_code.cpp·test.cpp 도 같다. README.md 만 항상 다시 쓴다.
+# 4 검증은 good_code 만
+#   설명: good_code 뒤에 빈 `int main()` 을 붙여 g++ -std=c++17 -fsyntax-only 로 구문만 확인한다. bad_code·test_code 는 검사하지 않고 링크나 실행도 하지 않는다.
+#   개념: -fsyntax-only

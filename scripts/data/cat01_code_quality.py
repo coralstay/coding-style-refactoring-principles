@@ -1,4 +1,13 @@
 # -*- coding: utf-8 -*-
+# ---
+# title: cat01_code_quality
+# description: 도메인 1 코드 품질·마이크로 설계 카타 데이터(굿 코드 배드 코드, Code Complete 2 기반)
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Domain 1: 코드 품질 & 마이크로 설계 (Quality & Contracts)
 기반 도서: 《굿 코드, 배드 코드》, 《Code Complete 2》

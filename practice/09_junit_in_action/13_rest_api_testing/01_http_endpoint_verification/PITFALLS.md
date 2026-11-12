@@ -1,3 +1,13 @@
+---
+title: practice/09_junit_in_action/13_rest_api_testing/01_http_endpoint_verification/PITFALLS.md
+description: 《JUnit in Action 3판》(Cătălin Tudose 저, 제이펍)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-12'
+updated_date: '2026-11-12'
+---
+
 # ⚠️ 09_junit_in_action — 13_rest_api_testing / 01_http_endpoint_verification Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

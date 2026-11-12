@@ -1,3 +1,13 @@
+---
+title: practice/03_refactoring_2nd/08_moving_features/08_replace_loop_with_pipeline/PITFALLS.md
+description: 《리팩터링 2판》(Martin Fowler 저, 한빛미디어)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-12'
+updated_date: '2026-11-12'
+---
+
 # ⚠️ 03_refactoring_2nd — 08_moving_features / 08_replace_loop_with_pipeline Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

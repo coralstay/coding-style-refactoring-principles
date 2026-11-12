@@ -1,3 +1,12 @@
+---
+title: CHEATSHEET
+description: CLI 실습 명령, 테스트 상황별 스타일, 리팩터링 트레이드오프, 트랙 경로, 런타임 표준을 담은 1장 치트시트
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # ⚡ Coding-Style, Refactoring & Testing Principles 빠른 치트시트 (Cheat Sheet)
 
 > "무엇을 실행해야 할지, 어떤 테스트 원리를 적용할지, 리팩터링을 해야 할지 말아야 할지 헷갈릴 때 열어보는 1장 요약 치트시트"

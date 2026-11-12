@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: snippets
+# description: @snippet 태그 코드를 추출해 레지스트리에 등록하고 검색·사람 검증·마크다운 내보내기·블로그 포스트 발행·린트를 처리하는 스니펫 관리 CLI
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 scripts/snippets.py
 Coding-style-refactoring-principles 프로젝트 내 @snippet 태그가 붙은
@@ -35,7 +44,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 TRACKS_DIR = REPO_ROOT / "tracks"
 TIPS_DIR = REPO_ROOT / "tips"
 POSTS_DIR = TIPS_DIR / "posts"
-REGISTRY_FILE = TIPS_DIR / "snippets_registry.json"
+REGISTRY_FILE = TIPS_DIR / "snippets_registry.json"  # ---- 1
 SNIPPETS_MD_FILE = TIPS_DIR / "snippets.md"
 
 # locate 모듈 연동
@@ -45,7 +54,7 @@ try:
 except ImportError:
     locate = None
 
-SNIPPET_TAG_RE = re.compile(
+SNIPPET_TAG_RE = re.compile(  # ---- 2
     r'(?:@snippet(?:\s*\((?P<arg>(?:[^()\\]|\\.|"[^"]*"|\'[^\']*\')*)\))?'
     r'|\[\[\s*snippet(?:\s*\((?P<bracket_arg>(?:[^()\\]|\\.|"[^"]*"|\'[^\']*\')*)\))?\s*\]\])',
     re.IGNORECASE
@@ -67,7 +76,7 @@ class SnippetItem:
     test_code: str = ""
 
     def calculate_hash(self) -> str:
-        return hashlib.sha256(self.code.strip().encode("utf-8")).hexdigest()[:12]
+        return hashlib.sha256(self.code.strip().encode("utf-8")).hexdigest()[:12]  # ---- 3
 
 def get_system_environment() -> Dict[str, str]:
     """현재 시스템 OS, 아키텍처, 런타임 환경 명세를 수집합니다."""
@@ -155,7 +164,7 @@ def scan_file_for_snippets(file_path: Path) -> List[SnippetItem]:
             brace_count = 0
             found_open_brace = False
             
-            if lang == "python":
+            if lang == "python":  # ---- 4
                 base_indent = -1
                 for j in range(start_line, len(lines)):
                     cur = lines[j]
@@ -183,7 +192,7 @@ def scan_file_for_snippets(file_path: Path) -> List[SnippetItem]:
             if m_sym:
                 symbol = m_sym.group(1)
 
-            snip_id = f"{book}_{symbol.lower()}".replace(" ", "_")
+            snip_id = f"{book}_{symbol.lower()}".replace(" ", "_")  # ---- 5
             test_c = extract_test_code_from_dir(file_path.parent, lang)
             snip = SnippetItem(
                 id=snip_id,
@@ -223,7 +232,7 @@ def update_and_sync_registry():
             old = existing_map[snip.id]
             cur_hash = snip.calculate_hash()
             if old.get("code_hash") and old.get("code_hash") != cur_hash:
-                snip.status = "OUTDATED"
+                snip.status = "OUTDATED"  # ---- 6
             else:
                 snip.status = old.get("status", "PENDING_REVIEW")
             snip.verified_at = old.get("verified_at")
@@ -240,7 +249,7 @@ def update_and_sync_registry():
             if not old_snip.get("test_code"):
                 item_p = REPO_ROOT / old_snip.get("path", "")
                 old_snip["test_code"] = extract_test_code_from_dir(item_p, old_snip.get("language", ""))
-            merged_snippets.append(old_snip)
+            merged_snippets.append(old_snip)  # ---- 7
 
     reg["snippets"] = merged_snippets
     save_registry(reg)
@@ -291,7 +300,7 @@ def export_markdown():
         lines.append("---")
         lines.append("")
 
-    SNIPPETS_MD_FILE.write_text("\n".join(lines), encoding="utf-8")
+    SNIPPETS_MD_FILE.write_text("\n".join(lines), encoding="utf-8")  # ---- 8
     print(f"✅ tips/snippets.md 문서 내보내기 완료! (총 {total}개 스니펫)")
 
 def export_blog_posts():
@@ -330,7 +339,7 @@ def export_blog_posts():
         section = loc_meta.get("section", "-")
         page = loc_meta.get("page", "p.100")
 
-        post_filename = f"{today_iso}-{s_id}.md"
+        post_filename = f"{today_iso}-{s_id}.md"  # ---- 9
         post_path = POSTS_DIR / post_filename
 
         post_content = f"""---
@@ -429,7 +438,7 @@ verification:
 - **[논문 2] Khorikov, V. (2020)**. *Unit Testing: Principles, Practices, and Patterns*. Manning Publications. (리팩터링 내성과 CQS 기반 모의 객체 격리 이론)
 - **[논문 3] Feathers, M. (2004)**. *Working Effectively with Legacy Code*. Prentice Hall. (접합부(Seam) 모델을 통한 레거시 의존성 격리 기법)
 """
-        post_path.write_text(post_content, encoding="utf-8")
+        post_path.write_text(post_content, encoding="utf-8")  # ---- 10
         count += 1
 
     print(f"✅ tips/posts/ 디렉터리에 총 {count}개의 8대 필수 얼개 블로그 포스트 발행 완료!")
@@ -486,7 +495,7 @@ def cmd_lint() -> int:
         ]
 
         for req_k, req_desc in required_keys:
-            if req_k not in fm:
+            if req_k not in fm:  # ---- 11
                 errors.append(f"[{post.name}] 필수 명세 누락: {req_desc}")
 
         # 본문 섹션 검증
@@ -632,3 +641,33 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# ======== 노트 ========
+# 1 레지스트리 스키마가 현재 파일과 다르다
+#   설명: 이 스크립트는 tips/snippets_registry.json 의 "snippets" 를 dict 의 리스트로 가정한다. 현재 파일은 schema_version 1 이고 "snippets" 가 경로::심볼 을 키로 하는 dict 라서, load_registry() 결과를 순회하면 문자열 키가 나와 `s.get` 에서 AttributeError 가 난다(--status 로 확인).
+#   관련: tips/snippets_registry.json, scripts/snippets.sh
+# 2 @snippet / [[snippet]] 두 표기
+#   설명: `@snippet(설명)` 과 `[[snippet(설명)]]` 을 모두 잡고, 괄호 안은 따옴표 문자열과 백슬래시 이스케이프를 허용한다. scripts/cxx_wrapper.sh 가 컴파일 전에 지우는 패턴과 같은 모양이다.
+#   관련: scripts/cxx_wrapper.sh
+# 3 코드 무결성 해시
+#   설명: 코드를 strip 한 SHA-256 의 앞 12자리다. 등록된 해시와 현재 해시가 다르면 OUTDATED 로 표시하는 근거가 된다.
+#   개념: 무결성 해시
+# 4 스니펫 끝을 찾는 두 방식
+#   설명: 파이썬은 태그 다음 첫 비어 있지 않은 줄의 들여쓰기를 기준으로 그보다 얕아지면 끝내고 최대 80줄이다. 그 외 언어는 중괄호 개수를 세어 처음 열린 { 가 닫히면 끝내고 최대 120줄이다.
+# 5 id 는 도서 + 심볼 이름
+#   설명: 코드에서 처음 나오는 class·function·def·record·struct 이름을 소문자로 바꿔 `<도서폴더>_<심볼>` 로 만든다. 같은 도서 안에 같은 이름이 둘이면 id 가 겹친다.
+# 6 코드가 바뀌면 OUTDATED
+#   설명: 기존 항목의 저장된 code_hash 와 현재 해시가 다르면 사람이 승인한 상태를 유지하지 않고 OUTDATED 로 내린다.
+# 7 스캔에 없는 기존 항목 보존
+#   설명: 이번 스캔에서 못 찾은 수동 등록 항목도 지우지 않고 그대로 병합한다. test_code 가 비어 있으면 카타 폴더에서 채운다.
+# 8 마크다운 전체를 덮어쓴다
+#   설명: write_text 로 tips/snippets.md 를 통째로 다시 쓴다. 파일 맨 위에 source-header 헤더를 만들지 않으므로 이 경로를 실행하면 손으로 단 헤더가 사라진다.
+#   관련: tips/snippets.md
+# 9 포스트 파일명에 날짜가 들어간다
+#   설명: 실행한 날짜(today_iso)와 스니펫 id 로 파일명을 정한다. 같은 날 재실행은 덮어쓰고 다른 날 실행은 새 파일을 만든다.
+# 10 포스트도 통째로 덮어쓴다
+#   설명: 블로그 포스트를 Jekyll 프론트매터로 시작하는 문자열로 다시 쓴다. source-header 헤더를 만들지 않고, 환경·복잡도·논문·검증 블록을 고정 문구로 채운다.
+#   관련: tips/posts/
+# 11 린트는 부분 문자열 검사
+#   설명: 프론트매터를 파싱하지 않고 첫 `---` 와 둘째 `---` 사이 텍스트에 `environment:` 같은 키 문자열이 들어 있는지만 본다. 키가 YAML 주석으로 보존돼 있어도 통과한다.
+#   개념: 부분 문자열 검사

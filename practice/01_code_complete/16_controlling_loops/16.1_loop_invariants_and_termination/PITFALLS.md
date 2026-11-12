@@ -1,3 +1,13 @@
+---
+title: practice/01_code_complete/16_controlling_loops/16.1_loop_invariants_and_termination/PITFALLS.md
+description: 《Code Complete 2판》(Steve McConnell 저, 정보문화사)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-12'
+updated_date: '2026-11-12'
+---
+
 # ⚠️ 01_code_complete — 16_controlling_loops / 16.1_loop_invariants_and_termination Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)
