@@ -1,3 +1,13 @@
+---
+title: practice/04_refactoring_to_patterns/05_creation_refactorings/01_creation_methods/PITFALLS.md
+description: 《패턴을 활용한 리팩터링》(Joshua Kerievsky 저, 인사이트)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-12'
+updated_date: '2026-11-12'
+---
+
 # ⚠️ 04_refactoring_to_patterns — 05_creation_refactorings / 01_creation_methods Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)

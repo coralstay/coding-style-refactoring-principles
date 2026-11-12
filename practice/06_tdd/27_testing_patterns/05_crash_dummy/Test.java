@@ -1,8 +1,12 @@
-// ==============================================================================
-// @file: Test.java
-// @path: tracks/06_tdd/27_testing_patterns/05_crash_dummy/Test.java
-// @book: 《테스트 주도 개발 (TDD)》(Kent Beck 저, 인사이트)
-// ==============================================================================
+// ---
+// title: practice/06_tdd/27_testing_patterns/05_crash_dummy/Test.java
+// description: 《테스트 주도 개발 (TDD)》(Kent Beck 저, 인사이트)
+// authors: [coralstay]
+// license: AGPL-3.0-only
+// status: draft
+// created_date: '2026-11-12'
+// updated_date: '2026-11-12'
+// ---
 
 public class Test {
     static class CrashingFileSystem implements Main.FileSystem {

@@ -1,8 +1,12 @@
-// ==============================================================================
-// @file: test.cpp
-// @path: practices/02_unit_testing/02_boundary_testing_correct_checklist/test.cpp
-// @book: 《소프트웨어 공학 4대 도메인 실전 카타 뱅크》(4-File Formula)
-// ==============================================================================
+// ---
+// title: practice/10_refactoring_katas/02_unit_testing/02_boundary_testing_correct_checklist/test.cpp
+// description: 《소프트웨어 공학 4대 도메인 실전 카타 뱅크》(4-File Formula)
+// authors: [coralstay]
+// license: AGPL-3.0-only
+// status: draft
+// created_date: '2026-11-12'
+// updated_date: '2026-11-12'
+// ---
 
 // [GoogleTest 단위 테스트]
 

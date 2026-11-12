@@ -1,8 +1,12 @@
-// ==============================================================================
-// @file: bad_code.cpp
-// @path: practices/01_code_quality/01_make_code_hard_to_misuse/bad_code.cpp
-// @book: 《소프트웨어 공학 4대 도메인 실전 카타 뱅크》(4-File Formula)
-// ==============================================================================
+// ---
+// title: practice/10_refactoring_katas/01_code_quality/01_make_code_hard_to_misuse/bad_code.cpp
+// description: 《소프트웨어 공학 4대 도메인 실전 카타 뱅크》(4-File Formula)
+// authors: [coralstay]
+// license: AGPL-3.0-only
+// status: draft
+// created_date: '2026-11-12'
+// updated_date: '2026-11-12'
+// ---
 
 // [실습 시작용 베이스 코드]
 // README.md의 문제점을 분석하고 직접 good_code.cpp 형태로 리팩터링해보세요.

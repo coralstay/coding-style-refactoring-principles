@@ -1,8 +1,12 @@
-// ==============================================================================
-// @file: good_code.cpp
-// @path: practices/03_refactoring_smells/01_replace_nested_conditional_with_guard_clauses/good_code.cpp
-// @book: 《소프트웨어 공학 4대 도메인 실전 카타 뱅크》(4-File Formula)
-// ==============================================================================
+// ---
+// title: practice/10_refactoring_katas/03_refactoring_smells/01_replace_nested_conditional_with_guard_clauses/good_code.cpp
+// description: 《소프트웨어 공학 4대 도메인 실전 카타 뱅크》(4-File Formula)
+// authors: [coralstay]
+// license: AGPL-3.0-only
+// status: draft
+// created_date: '2026-11-12'
+// updated_date: '2026-11-12'
+// ---
 
 // [리팩터링 완성 모범 코드]
 

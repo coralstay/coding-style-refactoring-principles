@@ -1,3 +1,13 @@
+---
+title: practice/08_pragmatic_unit_testing/06_right_bicep/bicep_06_performance_characteristics/PITFALLS.md
+description: 《자바와 JUnit을 활용한 실용주의 단위 테스트》(Jeff Langr 저, 길벗)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-12'
+updated_date: '2026-11-12'
+---
+
 # ⚠️ 08_pragmatic_unit_testing — 06_right_bicep / bicep_06_performance_characteristics Pitfalls (실습 과제)
 
 ## 1. 언제 제대로 동작하지 않는가 (Failure Modes & Edge Cases)
