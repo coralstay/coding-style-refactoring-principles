@@ -34,7 +34,7 @@ if [ -x /usr/bin/python3 ]; then
   PYTHON_BIN="/usr/bin/python3"  # ---- 2
 fi
 
-# 1. 모든 말단 파일의 @file / @path 주석 프론트매터 동기화
+# 1. 모든 말단 파일의 source-header 헤더 동기화 (옛 @file / @path 배너는 헤더로 변환)
 echo -e "\n[Step 1/4] 말단 노드 파일 주석 프론트매터 동기화..."
 "$PYTHON_BIN" scripts/apply_file_frontmatter.py  # ---- 3
 
