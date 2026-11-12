@@ -49,6 +49,7 @@ SNIPPETS_MD_FILE = TIPS_DIR / "snippets.md"
 
 # locate 모듈 연동
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from header_keep import keep_header
 try:
     import locate
 except ImportError:
@@ -300,7 +301,7 @@ def export_markdown():
         lines.append("---")
         lines.append("")
 
-    SNIPPETS_MD_FILE.write_text("\n".join(lines), encoding="utf-8")  # ---- 8
+    SNIPPETS_MD_FILE.write_text(keep_header(SNIPPETS_MD_FILE, "\n".join(lines)), encoding="utf-8")  # ---- 8
     print(f"✅ tips/snippets.md 문서 내보내기 완료! (총 {total}개 스니펫)")
 
 def export_blog_posts():
@@ -438,7 +439,7 @@ verification:
 - **[논문 2] Khorikov, V. (2020)**. *Unit Testing: Principles, Practices, and Patterns*. Manning Publications. (리팩터링 내성과 CQS 기반 모의 객체 격리 이론)
 - **[논문 3] Feathers, M. (2004)**. *Working Effectively with Legacy Code*. Prentice Hall. (접합부(Seam) 모델을 통한 레거시 의존성 격리 기법)
 """
-        post_path.write_text(post_content, encoding="utf-8")  # ---- 10
+        post_path.write_text(keep_header(post_path, post_content), encoding="utf-8")  # ---- 10
         count += 1
 
     print(f"✅ tips/posts/ 디렉터리에 총 {count}개의 8대 필수 얼개 블로그 포스트 발행 완료!")
@@ -661,13 +662,13 @@ if __name__ == "__main__":
 # 7 스캔에 없는 기존 항목 보존
 #   설명: 이번 스캔에서 못 찾은 수동 등록 항목도 지우지 않고 그대로 병합한다. test_code 가 비어 있으면 카타 폴더에서 채운다.
 # 8 마크다운 전체를 덮어쓴다
-#   설명: write_text 로 tips/snippets.md 를 통째로 다시 쓴다. 파일 맨 위에 source-header 헤더를 만들지 않으므로 이 경로를 실행하면 손으로 단 헤더가 사라진다.
-#   관련: tips/snippets.md
+#   설명: write_text 로 tips/snippets.md 를 통째로 다시 쓴다. 쓰기 전에 header_keep.keep_header 가 기존 파일 맨 위의 source-header 헤더를 그대로 새 내용 앞에 옮기므로 손으로 단 헤더가 남는다(헤더가 없던 파일에는 새로 만들지 않는다).
+#   관련: tips/snippets.md, scripts/header_keep.py
 # 9 포스트 파일명에 날짜가 들어간다
 #   설명: 실행한 날짜(today_iso)와 스니펫 id 로 파일명을 정한다. 같은 날 재실행은 덮어쓰고 다른 날 실행은 새 파일을 만든다.
 # 10 포스트도 통째로 덮어쓴다
-#   설명: 블로그 포스트를 Jekyll 프론트매터로 시작하는 문자열로 다시 쓴다. source-header 헤더를 만들지 않고, 환경·복잡도·논문·검증 블록을 고정 문구로 채운다.
-#   관련: tips/posts/
+#   설명: 블로그 포스트를 Jekyll 프론트매터로 시작하는 문자열로 다시 쓴다. 기존 포스트 맨 위에 source-header 헤더가 있으면 keep_header 가 그대로 앞에 붙이므로 그 뒤에 Jekyll 프론트매터 `---` 블록이 또 이어진다(헤더가 없던 포스트에는 만들지 않는다). 환경·복잡도·논문·검증 블록은 고정 문구로 채운다.
+#   관련: tips/posts/, scripts/header_keep.py
 # 11 린트는 부분 문자열 검사
 #   설명: 프론트매터를 파싱하지 않고 첫 `---` 와 둘째 `---` 사이 텍스트에 `environment:` 같은 키 문자열이 들어 있는지만 본다. 키가 YAML 주석으로 보존돼 있어도 통과한다.
 #   개념: 부분 문자열 검사
