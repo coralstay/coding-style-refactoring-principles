@@ -22,6 +22,7 @@ import sys
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO_ROOT)
 
+from scripts.header_keep import keep_header
 from scripts.contents_data.katas_expansion import ALL_EXPANSION_KATAS  # ---- 1
 from scripts.contents_data.katas_expansion.content03_expansion import BOOK03_KATAS
 from scripts.contents_data.katas_expansion.batch2_expansion import BATCH2_KATAS
@@ -39,12 +40,16 @@ def write_kata(book_slug, ch_dir, kata_slug, title, concept, main_code, test_cod
     test_file = "Test.java" if lang == "java" else f"test.{ext}"  # ---- 2
     
     # 1. Main code
-    with open(os.path.join(kata_dir, main_file), "w", encoding="utf-8") as f:  # ---- 3
-        f.write(main_code.strip() + "\n")
-        
+    main_path = os.path.join(kata_dir, main_file)
+    main_text = keep_header(main_path, main_code.strip() + "\n")
+    with open(main_path, "w", encoding="utf-8") as f:  # ---- 3
+        f.write(main_text)
+
     # 2. Test code
-    with open(os.path.join(kata_dir, test_file), "w", encoding="utf-8") as f:
-        f.write(test_code.strip() + "\n")
+    test_path = os.path.join(kata_dir, test_file)
+    test_text = keep_header(test_path, test_code.strip() + "\n")
+    with open(test_path, "w", encoding="utf-8") as f:
+        f.write(test_text)
         
     # 3. README.md
     readme_content = f"""# 🎯 {title}
@@ -118,4 +123,5 @@ if __name__ == "__main__":
 #   설명: java 만 Test.java 이고 나머지는 test.<확장자> 라서 파이썬 카타는 test.py 가 된다. generate_all_contents.py 는 test_main.py 를 만든다. validate_content_data.py 는 둘 다 인정한다.
 #   관련: scripts/generate_all_contents.py, scripts/validate_content_data.py
 # 3 무조건 덮어쓴다
-#   설명: main·test·README 모두 "w" 로 열어 이미 있는 파일을 확인 없이 대체한다. --force 옵션이 없고 실행하면 항상 덮어쓴다.
+#   설명: main·test·README 모두 "w" 로 열어 이미 있는 파일을 확인 없이 대체한다. --force 옵션이 없고 실행하면 항상 덮어쓴다. 다만 main·test 는 쓰기 전에 header_keep.keep_header 로 기존 파일 맨 위의 source-header 헤더를 새 내용 앞에 그대로 옮긴다(헤더가 없는 main.* 은 그대로 쓴다). README 는 헤더 대상이 아니라 그대로 덮어쓴다.
+#   관련: scripts/header_keep.py

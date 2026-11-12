@@ -23,6 +23,8 @@ import sys
 import tempfile
 from collections import defaultdict
 
+from header_keep import keep_header
+
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TRACKS_DIR = os.path.join(ROOT_DIR, "tracks")
 
@@ -146,13 +148,15 @@ def generate_all(force: bool = False):
 
         # main.*
         if force or not os.path.exists(main_path):  # ---- 3
+            main_text = keep_header(main_path, item["target_code"])
             with open(main_path, "w", encoding="utf-8") as f:
-                f.write(item["target_code"])
+                f.write(main_text)
 
         # test.*
         if force or not os.path.exists(test_path):
+            test_text = keep_header(test_path, item["test_code"])
             with open(test_path, "w", encoding="utf-8") as f:
-                f.write(item["test_code"])
+                f.write(test_text)
 
         created += 1
 
@@ -258,7 +262,8 @@ if __name__ == "__main__":
 #   설명: cpp·ts 는 main.* / test.*, java 는 Main.java / Test.java, py 는 main.py / test_main.py 다. 파이썬만 test_main.py 인 점이 다른 생성기(generate_missing_content_katas.py 의 test.py)와 다르다.
 #   관련: scripts/generate_missing_content_katas.py, scripts/validate_content_data.py
 # 3 README 는 항상, 코드는 --force 일 때만
-#   설명: README.md 는 매번 다시 쓰고 main.*·test.* 는 이미 있으면 보존한다. 사용자가 손으로 고친 실습 코드를 지키려는 구조다.
+#   설명: README.md 는 매번 다시 쓰고 main.*·test.* 는 이미 있으면 보존한다. 사용자가 손으로 고친 실습 코드를 지키려는 구조다. 쓰는 main.*·test.* 는 header_keep.keep_header 로 기존 source-header 헤더를 보존한다(헤더가 없으면 그대로 쓴다). tracks/README.md 색인과 각 도서 README.md 는 헤더 제외 대상이라 보존하지 않는다.
+#   관련: scripts/header_keep.py
 # 4 TypeScript 는 타입 검사를 하지 않는다
 #   설명: ts-node --transpile-only 로 실행하므로 타입 오류는 못 잡고 변환·실행 오류만 잡는다. 같은 verify 에서 C++ 는 g++ -fsyntax-only, 파이썬은 py_compile, 자바는 Main.java 로 저장해 javac 한다. 모두 target_code 만 보며 test_code 는 검증하지 않는다.
 #   개념: transpile-only
