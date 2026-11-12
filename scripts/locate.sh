@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# ---
+# title: locate
+# description: locate.py를 시스템 python3로 실행해 주는 얇은 셸 진입점
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 # scripts/locate.sh
 # 9대 명저 실습 파일의 도서명, 몇 부, 몇 장, 몇 절, 카타 번호를 출력하는 네비게이터 (stoneCpp 표준 계승)
 #

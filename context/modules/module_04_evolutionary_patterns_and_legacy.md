@@ -1,3 +1,12 @@
+---
+title: module_04_evolutionary_patterns_and_legacy
+description: 패턴을 향한 진화적 설계와 레거시 코드 개선을 다룬 심화 컨텍스트(Kerievsky, Feathers 기반)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # Module 04: Evolutionary Patterns & Legacy Code Remediation
 *(Deep-dive context based on "Refactoring to Patterns" & "Working Effectively with Legacy Code")*
 

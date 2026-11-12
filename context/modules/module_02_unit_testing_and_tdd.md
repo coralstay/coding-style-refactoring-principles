@@ -1,3 +1,12 @@
+---
+title: module_02_unit_testing_and_tdd
+description: 단위 테스트·TDD·검증 심화 컨텍스트(Khorikov, Kent Beck, Pragmatic Unit Testing 기반)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # Module 02: Unit Testing, TDD & Verification
 *(Deep-dive context based on "Unit Testing (Khorikov)", "TDD by Example", "Pragmatic Unit Testing")*
 

@@ -1,3 +1,12 @@
+---
+title: snippets
+description: practice 카타에서 뽑은 코드 스니펫 8개와 사람 검증 상태를 모은 레지스트리 문서
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 🧩 coding-style-refactoring-principles 코드 스니펫 레지스트리
 
 - 전체: 8개 (`VERIFIED` 0 · `PENDING_REVIEW` 8 · `OUTDATED` 0)

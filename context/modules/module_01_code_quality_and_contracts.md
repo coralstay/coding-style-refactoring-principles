@@ -1,3 +1,12 @@
+---
+title: module_01_code_quality_and_contracts
+description: 코드 품질·계약·마이크로 설계 심화 컨텍스트(굿 코드 배드 코드, Code Complete 2 기반)
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # Module 01: Code Quality, Contracts & Micro-Design
 *(Deep-dive context based on "Good Code, Bad Code" & "Code Complete 2")*
 

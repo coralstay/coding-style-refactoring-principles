@@ -1,3 +1,12 @@
+---
+title: copilot-instructions
+description: GitHub Copilot에 클린 코드, TDD, 규율 있는 리팩터링 원칙을 지키게 하는 저장소 지침
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # GitHub Copilot Instructions
 
 ## Role & Engineering Discipline

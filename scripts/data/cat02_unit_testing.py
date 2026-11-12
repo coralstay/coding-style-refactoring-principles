@@ -1,4 +1,13 @@
 # -*- coding: utf-8 -*-
+# ---
+# title: cat02_unit_testing
+# description: 도메인 2 단위 테스트·TDD 카타 데이터(Khorikov, Kent Beck, 실용주의 단위 테스트 기반)
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Domain 2: 단위 테스트 & TDD (Unit Testing & Verification)
 기반 도서: 《단위 테스트 (Khorikov)》, 《테스트 주도 개발 (Kent Beck)》, 《실용주의 단위 테스트》

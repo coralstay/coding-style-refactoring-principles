@@ -1,3 +1,12 @@
+---
+title: PROJECT_STRUCTURE
+description: 저장소의 디렉터리 구조와 각 컴포넌트의 설계 의도를 정의한 아키텍처 명세서
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 🏗️ Coding-Style, Refactoring & Testing Principles 아키텍처 및 디렉터리 설계서 (Project Structure & Intent)
 
 > 이 문서는 본 저장소(`Coding-style-refactoring-principles`)의 전체 디렉터리 구조와 각 컴포넌트의 엔지니어링 설계 의도를 정의한 표준 아키텍처 명세서입니다.  

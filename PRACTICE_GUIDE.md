@@ -1,3 +1,12 @@
+---
+title: PRACTICE_GUIDE
+description: 탐색-타이핑-실행-테스트-디버깅-원칙 정리로 이어지는 실습 폐쇄 루프와 쉘 도구 사용법을 안내하는 가이드
+authors: [coralstay]
+license: AGPL-3.0-only
+status: draft
+created_date: '2026-11-06'
+updated_date: '2026-11-06'
+---
 # 🚀 완벽 실습 가이드 (Operational Practice Guide)
 
 > "교안과 목차를 펴고 ➔ 직접 타이핑하고 ➔ 쉘 스크립트로 0.1초 만에 검증하며 ➔ 버그 발생 시 디버거로 추적하고 ➔ 명품 리팩터링 및 테스트 패턴은 `tips/`에 영구 보관한다."  

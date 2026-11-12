@@ -1,4 +1,13 @@
 # -*- coding: utf-8 -*-
+# ---
+# title: cat04_legacy_and_patterns
+# description: 도메인 4 패턴 진화·레거시 개선 카타 데이터(Feathers, 패턴을 활용한 리팩터링 기반)
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 Domain 4: 패턴 진화 & 레거시 개선 (Patterns & Legacy Remediation)
 기반 도서: 《레거시 코드 활용 전략 (Michael Feathers)》, 《패턴을 활용한 리팩터링》

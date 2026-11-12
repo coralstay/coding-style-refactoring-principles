@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: generate_testing_and_refactoring_metadata
+# description: 테스트 적용 원리와 리팩터링 트레이드오프 상수를 docs/TESTING_AND_REFACTORING_METADATA의 JSON·Markdown으로 내보내는 생성기
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 🧪 테스트 적용 원리 & 리팩터링 트레이드오프 마스터 메타데이터 생성기
 (Testing Principles & Refactoring Trade-offs Master Metadata Engine)
@@ -405,12 +414,12 @@ def generate_json():
     data = {
         "metadata": {
             "title": "소프트웨어 엔지니어링 테스트 적용 원리 & 리팩터링 트레이드오프 마스터 메타데이터",
-            "generated_at": datetime.datetime.now().isoformat(),
+            "generated_at": datetime.datetime.now().isoformat(),  # ---- 1
             "standard_language_versions": STANDARD_LANGUAGE_VERSIONS,
             "total_test_books_analyzed": len(TESTING_PRINCIPLES_METADATA),
             "total_refactoring_categories": len(REFACTORING_TRADEOFFS_METADATA)
         },
-        "testing_principles_playbook": TESTING_PRINCIPLES_METADATA,
+        "testing_principles_playbook": TESTING_PRINCIPLES_METADATA,  # ---- 2
         "refactoring_tradeoffs_playbook": REFACTORING_TRADEOFFS_METADATA
     }
     with open(OUTPUT_JSON_PATH, "w", encoding="utf-8") as f:
@@ -496,3 +505,10 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# ======== 노트 ========
+# 1 실행할 때마다 값이 바뀐다
+#   설명: generated_at 에 현재 시각이 들어가므로 내용이 같아도 산출 JSON 이 매번 달라진다.
+# 2 내용의 원천은 코드 안의 상수
+#   설명: playbook 두 키의 값은 이 파일의 TESTING_PRINCIPLES_METADATA 와 REFACTORING_TRADEOFFS_METADATA 상수다. 문서를 고치려면 JSON·Markdown 산출물이 아니라 이 상수를 고치고 다시 실행한다. 키 이름은 validate_content_data.py 가 검사한다.
+#   관련: scripts/validate_content_data.py

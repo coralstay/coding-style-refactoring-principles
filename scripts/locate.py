@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# ---
+# title: locate
+# description: 실습 경로나 키워드를 받아 도서·파트·챕터·카타·원서 페이지와 실행 명령을 카드 박스나 목차 트리로 출력하는 위치 색인 네비게이터
+# authors: [coralstay]
+# license: AGPL-3.0-only
+# status: draft
+# created_date: '2026-11-06'
+# updated_date: '2026-11-06'
+# ---
 """
 scripts/locate.py
 실습 파일의 정확한 도서명, 몇 부(Part), 몇 장(Chapter), 몇 절(Section), 카타 번호, 원서 페이지, 핵심 요약을
@@ -23,15 +32,15 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent  # ---- 1
 TRACKS_DIR = REPO_ROOT / "tracks"
 DOCS_DIR = REPO_ROOT / "docs"
 
-TREE_META_FILE = DOCS_DIR / "TREE_METADATA.json"
+TREE_META_FILE = DOCS_DIR / "TREE_METADATA.json"  # ---- 2
 CONTENT_META_FILE = DOCS_DIR / "CONTENT_METADATA_AND_TOC.json"
 BOOK_META_FILE = CONTENT_META_FILE
 
-BOOK_NAMES = {
+BOOK_NAMES = {  # ---- 3
     "01_code_complete": "Book 01: Code Complete 2판 (Steve McConnell | C++17)",
     "02_good_code_bad_code": "Book 02: 굿 코드, 배드 코드 (Tom Long | TypeScript)",
     "03_refactoring_2nd": "Book 03: 리팩터링 2판 (Martin Fowler | TypeScript)",
@@ -62,7 +71,7 @@ def load_tree_metadata() -> Dict[str, Any]:
             return json.loads(TREE_META_FILE.read_text(encoding="utf-8"))
         except Exception:
             pass
-    return {}
+    return {}  # ---- 4
 
 def parse_item_info(target_path: Path) -> Dict[str, Any]:
     """주어진 파일 또는 디렉터리 경로의 도서, 장, 절, 문단, 페이지, 실행 명령 정보를 파싱합니다."""
@@ -121,7 +130,7 @@ def parse_item_info(target_path: Path) -> Dict[str, Any]:
             # 핵심 요약 블록 추출
             m_summary = re.search(r"(?:핵심\s*개념|요약|개요)\s*[:\-]\s*(.+)", content)
             if m_summary:
-                summary_str = m_summary.group(1).strip()
+                summary_str = m_summary.group(1).strip()  # ---- 5
         except Exception:
             pass
 
@@ -176,7 +185,7 @@ def search_items(query: str, limit: int = 15) -> List[Dict[str, Any]]:
         if has_source or "README.md" in files:
             p = Path(root)
             # 폴더명이나 경로에 검색어 포함 여부 확인
-            if query_lower in p.as_posix().lower():
+            if query_lower in p.as_posix().lower():  # ---- 6
                 matches.append(parse_item_info(p))
                 if len(matches) >= limit:
                     break
@@ -288,7 +297,7 @@ def main():
 
     target_path = Path(args.target)
     # 직접 파일/디렉터리 경로로 존재하는 경우
-    if target_path.exists() or (REPO_ROOT / target_path).exists():
+    if target_path.exists() or (REPO_ROOT / target_path).exists():  # ---- 7
         real_path = target_path if target_path.exists() else (REPO_ROOT / target_path)
         info = parse_item_info(real_path)
         if args.json:
@@ -314,3 +323,21 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# ======== 노트 ========
+# 1 스크립트 위치 기준 저장소 루트
+#   설명: cwd 가 아니라 이 파일 위치의 부모의 부모를 루트로 삼는다. 어느 디렉터리에서 불러도 tracks/ 와 docs/ 를 같은 곳에서 찾는다.
+# 2 목차 트리는 생성물에서 읽는다
+#   설명: --tree 와 --list 는 docs/TREE_METADATA.json 을 읽는다. 이 파일은 generate_tree_metadata.py 가 만든다.
+#   관련: scripts/generate_tree_metadata.py
+# 3 도서 표시명 하드코딩
+#   설명: tracks/ 아래 폴더 이름(01_code_complete 등)을 키로 사람이 읽는 도서명을 붙인다. 폴더를 추가·개명하면 여기도 고쳐야 하며, 없는 키는 `트랙 (폴더명)` 으로 표시된다.
+# 4 메타데이터 실패는 빈 dict
+#   설명: 파일이 없거나 JSON 이 깨져도 예외를 삼키고 {} 를 돌려준다. print_tree 는 books 가 비면 tracks/ 폴더를 직접 훑는 폴백으로 간다.
+# 5 요약이 제목을 덮어쓴다
+#   설명: README 의 첫 H1 을 summary 로 먼저 넣고, `핵심 개념|요약|개요 :` 패턴이 있으면 그 값으로 덮어쓴다. 그래서 요약 줄이 있는 README 는 H1 이 아니라 그 줄이 표시된다.
+# 6 경로 일치가 본문 검색보다 먼저
+#   설명: 폴더 경로에 검색어가 있으면 곧바로 결과에 넣고 README 본문은 보지 않는다. 본문 검색은 경로가 안 맞는 폴더에서만 한다. 결과는 limit(기본 15)에서 멈춘다.
+# 7 경로가 키워드보다 우선
+#   설명: 인자가 cwd 또는 저장소 루트 기준으로 실제 존재하는 경로면 카드로 출력하고, 아니면 키워드 검색으로 간다. tracks 처럼 우연히 존재하는 이름을 키워드로 쓰면 검색이 아니라 경로 조회가 된다.
+#   개념: 폴백
