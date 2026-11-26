@@ -43,15 +43,23 @@ CONTENT_MODULES = [  # ---- 1
 
 def load_all_items():
     scripts_dir = os.path.dirname(os.path.abspath(__file__))
-    if scripts_dir not in sys.path:
-        sys.path.insert(0, scripts_dir)
+    doctree_src = os.path.abspath(os.path.join(scripts_dir, "..", "..", "doctree", "src"))
+    for p in (scripts_dir, doctree_src):
+        if os.path.isdir(p) and p not in sys.path:
+            sys.path.insert(0, p)
+
+    from doctree.pipeline.section_ir import load_raw_items
 
     all_items = []
     for mod_name in CONTENT_MODULES:
+        txt_path = os.path.join(scripts_dir, *mod_name.split(".")) + ".txt"
         try:
-            mod = importlib.import_module(mod_name)
-            items = getattr(mod, "ITEMS", [])
-            all_items.extend(items)
+            if os.path.isfile(txt_path):
+                all_items.extend(load_raw_items(txt_path))
+            else:
+                mod = importlib.import_module(mod_name)
+                items = getattr(mod, "ITEMS", [])
+                all_items.extend(items)
         except Exception as e:
             print(f"[Error] Failed to load {mod_name}: {e}")
     return all_items

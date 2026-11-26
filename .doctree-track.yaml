@@ -1,0 +1,15 @@
+schema_version: 1
+track: coding-style-refactoring-principles
+target_lang: cpp
+content_langs:
+  - cpp
+  - ts
+  - java
+  - py
+cli_entrypoint: scripts/validate_content_data.py
+docs_in_readme: false
+gitignore_entries:
+  - /contents/
+  - /content_data/
+  - /scripts/contents_data/
+  - /docs/.ocr-cache/
