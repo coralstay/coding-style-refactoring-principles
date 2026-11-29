@@ -43,7 +43,7 @@ BOOK_INFO = {
         "published_year": 2005,
         "primary_language": "C++17",
         "domain": "소프트웨어 구축 총론 & 코드 품질 & 장인정신",
-        "pdf_file": "contents/Code-Complete-2.pdf",
+        "pdf_file": "contents/Code-Complete-2/Code-Complete-2.pdf",
         "ocr_cache_dir": "docs/.ocr-cache/01_code_complete_toc"
     },
     2: {
@@ -57,7 +57,7 @@ BOOK_INFO = {
         "published_year": 2022,
         "primary_language": "TypeScript",
         "domain": "코드 품질 & 계약 기반 설계 & 추상화 계층",
-        "pdf_file": "contents/굳코드-배드코드.pdf",
+        "pdf_file": "contents/굳코드-배드코드/굳코드-배드코드.pdf",
         "ocr_cache_dir": "docs/.ocr-cache/02_good_code_bad_code_toc"
     },
     3: {
@@ -71,7 +71,7 @@ BOOK_INFO = {
         "published_year": 2020,
         "primary_language": "TypeScript",
         "domain": "코드 악취 진단 & 66대 리팩터링 카탈로그",
-        "pdf_file": "contents/리팩터링-2판.pdf",
+        "pdf_file": "contents/리팩터링-2판/리팩터링-2판.pdf",
         "ocr_cache_dir": "docs/.ocr-cache/03_refactoring_2nd_toc"
     },
     4: {
@@ -85,7 +85,7 @@ BOOK_INFO = {
         "published_year": 2011,
         "primary_language": "Java",
         "domain": "GoF 디자인 패턴 & 진화적 설계 & 과도한 설계 개선",
-        "pdf_file": "contents/패턴을-활용한-리팩토링.pdf",
+        "pdf_file": "contents/패턴을-활용한-리팩토링/패턴을-활용한-리팩토링.pdf",
         "ocr_cache_dir": "docs/.ocr-cache/04_refactoring_to_patterns_toc"
     },
     5: {
@@ -99,7 +99,7 @@ BOOK_INFO = {
         "published_year": 2018,
         "primary_language": "C++17",
         "domain": "레거시 시스템 개선 & 접합 모델(Seam) & 24대 의존성 분리 테크닉",
-        "pdf_file": "contents/레거시코드활용전략.pdf",
+        "pdf_file": "contents/레거시코드활용전략/레거시코드활용전략.pdf",
         "ocr_cache_dir": "docs/.ocr-cache/05_legacy_code_toc"
     },
     6: {
@@ -113,7 +113,7 @@ BOOK_INFO = {
         "published_year": 2014,
         "primary_language": "Java & Python",
         "domain": "TDD 철학 & Money 다중 통화 & xUnit 아키텍처 & TDD 패턴",
-        "pdf_file": "contents/테스트-주도-개발.pdf",
+        "pdf_file": "contents/테스트-주도-개발/테스트-주도-개발.pdf",
         "ocr_cache_dir": "docs/.ocr-cache/06_tdd_toc"
     },
     7: {
@@ -127,7 +127,7 @@ BOOK_INFO = {
         "published_year": 2021,
         "primary_language": "TypeScript",
         "domain": "단위 테스트 원리 & 리팩터링 내성 & 고전파 vs 런던파 & 모의 객체 지침",
-        "pdf_file": "contents/유닛-테스팅-단위-테스트.pdf",
+        "pdf_file": "contents/유닛-테스팅-단위-테스트/유닛-테스팅-단위-테스트.pdf",
         "ocr_cache_dir": "docs/.ocr-cache/07_unit_testing_toc"
     },
     8: {
@@ -141,7 +141,7 @@ BOOK_INFO = {
         "published_year": 2019,
         "primary_language": "Java",
         "domain": "Right-BICEP 기억법 & CORRECT 경계 조건 & FIRST 원칙",
-        "pdf_file": "contents/자바와-Junit을-활용한-실용주의-단위-테스트.pdf",
+        "pdf_file": "contents/자바와-Junit을-활용한-실용주의-단위-테스트/자바와-Junit을-활용한-실용주의-단위-테스트.pdf",
         "ocr_cache_dir": "docs/.ocr-cache/08_pragmatic_unit_testing_toc"
     },
     9: {
@@ -155,7 +155,7 @@ BOOK_INFO = {
         "published_year": 2024,
         "primary_language": "Java",
         "domain": "JUnit 5 아키텍처 & 스프링/REST 연동 & 테스트 피라미드 전략",
-        "pdf_file": "contents/Junit-In-Action-3th.pdf",
+        "pdf_file": "contents/Junit-In-Action-3th/Junit-In-Action-3th.pdf",
         "ocr_cache_dir": "docs/.ocr-cache/09_junit_in_action_toc"
     }
 }
