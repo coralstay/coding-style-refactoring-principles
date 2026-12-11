@@ -68,3 +68,4 @@ practice/**/.skeleton/
 /scripts/generate_unabbreviated_tocs.py
 /scripts/patch_missing_chapters.py
 /scripts/ocr_cache.py
+/.book-sources/

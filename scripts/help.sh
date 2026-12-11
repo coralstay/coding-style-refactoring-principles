@@ -1,60 +1,38 @@
 #!/usr/bin/env bash
 # ---
-# title: help
-# description: locate·run·test·메타데이터 생성 등 주요 스크립트 명령어를 한 화면에 출력하는 치트시트
+# title: scripts/help.sh
+# description: 실습(Kata) 실행·테스트·초기화·역추적·스니펫 도구 치트시트를 출력한다
 # authors: [coralstay]
 # license: AGPL-3.0-only
 # status: draft
-# created_date: '2026-11-06'
-# updated_date: '2026-11-06'
+# created_date: '2026-12-11'
+# updated_date: '2026-12-11'
 # ---
-# ==============================================================================
-# Coding-style-refactoring-principles 빠른 명령어 치트시트 (Cheat Sheet)
-# ==============================================================================
+# [왜] 실습 트랙에서 자주 쓰는 5개 스크립트 진입점과 인자 형식을 한 번에 안내하기 위해 필요하다.
+#   잘못된 인자를 조용히 무시하던 문제를 막기 위해 인자 검증을 추가했다.
+# [동작] 입력: 인자 없음 또는 -h/--help → 처리: 인자 검증 후 치트시트 출력 →
+#   출력: stdout 치트시트(종료 0), 잘못된 인자 시 stderr 사용법(종료 1)
+# [확인] tests/test_scripts_idempotency.py(unittest + pytest/Hypothesis), bash -n, shellcheck 통과
+# [한계] 동적 명령어 발견은 하지 않으며 고정 치트시트 텍스트만 출력한다.
 set -euo pipefail
+
+if [ "$#" -gt 0 ]; then
+  if [ "$#" -eq 1 ] && { [ "$1" = "-h" ] || [ "$1" = "--help" ]; }; then
+    :
+  else
+    printf '사용법: %s [-h|--help]\n' "$0" >&2
+    exit 1
+  fi
+fi
 
 cat << 'EOF'
 ======================================================================
- 📚 Coding-style-refactoring-principles 빠른 명령어 치트시트
+ 🛠️  실습(Kata) 빠른 명령어 치트시트
 ======================================================================
-
-0. 🔍 실습 위치 및 목차 실시간 색인 (stoneCpp 표준 네비게이터)
-   ./scripts/locate.sh currency                    # 키워드로 관련 카타 검색
-   ./scripts/locate.sh mock                        # 단위 테스트 Mocks/Stubs 검색
-   ./scripts/locate.sh --tree                      # 9대 명저 마스터 목차 트리 전체 조회
-   ./scripts/locate.sh --tree content06            # 특정 도서 목차 트리 조회 (content01~content09)
-   ./scripts/locate.sh tracks/06_tdd/01_multi_currency/01_core_example # 카드 박스 상세 조회
-
-1. ⚡ 단일 예제 초고속 실행 (main.* 네이티브 빌드 & 런 | 0.1초)
-   ./scripts/run.sh tracks/01_code_complete/01_welcome_to_construction/01_core_example
-   ./scripts/run.sh tracks/02_good_code_bad_code/01_code_quality/01_core_example
-   ./scripts/run.sh tracks/06_tdd/01_multi_currency/01_core_example
-   ./scripts/run.sh tracks/06_tdd/18_first_steps_to_xunit/01_core_example
-
-2. 🧪 단위 테스트 전용 실행기 (test.* 자동 빌드 & 검증 | 0.1초 Fast-path)
-   ./scripts/test.sh tracks/01_code_complete/01_welcome_to_construction/01_core_example
-   ./scripts/test.sh tracks/02_good_code_bad_code/01_code_quality/01_core_example
-   ./scripts/test.sh tracks/06_tdd/01_multi_currency/01_core_example
-
-3. 📖 핵심 가이드 문서 및 메타데이터 플레이북
-   - 빠른 명령어 치트시트: CHEATSHEET.md
-   - 실습 사이클: PRACTICE_GUIDE.md
-   - 아키텍처 명세: PROJECT_STRUCTURE.md
-   - 에이전트 메모리: AGENTS.md
-   - 테스트 & 리팩터링 플레이북: docs/TESTING_AND_REFACTORING_METADATA.md
-   - 9대 명저 전수 트리 (1,301개 노드): docs/TREE_METADATA.md
-   - 명품 스니펫 보관소: tips/snippets.md
-
-4. ⚙️ 메타데이터 생성 및 동기화 도구
-   python3 scripts/generate_tree_metadata.py       # 1,301개 전수 트리 메타데이터 동기화
-   python3 scripts/generate_testing_and_refactoring_metadata.py # 테스트 & 리팩터링 메타데이터 동기화
-   python3 scripts/generate_unabbreviated_tocs.py  # 9대 명저 무축약 목차(1,415줄) 생성
-   python3 scripts/generate_all_contents.py --verify  # 실습 트랙 구문/컴파일 전수 검증
-
-5. 🤖 AI 어시스턴트(Claude, Copilot, Cursor) 룰셋
-   - Claude: context/UNIVERSAL_CODING_RULES.md
-   - Cursor: context/.cursorrules
-   - Copilot: context/.github/copilot-instructions.md
+1. 빠른 실행       : ./scripts/run.sh practice/<도서명>/<장>/<절>
+2. 단위 테스트     : ./scripts/test.sh practice/<도서명>/<장>/<절>
+3. 초기 상태 복원  : ./scripts/reset.sh practice/<도서명>/<장>/<절>
+4. 원문 위치 추적  : ./scripts/locate.sh <키워드_또는_--tree>
+5. 스니펫 검색     : ./scripts/snippets.sh [키워드|--status|--verify <심볼>|--export|--export-blog]
 ======================================================================
-자세한 아키텍처는 PROJECT_STRUCTURE.md 및 README.md 를 참고하세요.
 EOF

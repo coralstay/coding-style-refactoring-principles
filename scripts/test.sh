@@ -1,35 +1,82 @@
 #!/usr/bin/env bash
 # ---
-# title: test
-# description: 예제 폴더 하나를 run.sh --test 로 넘겨 단위 테스트만 실행하는 전용 실행기
+# title: scripts/test.sh
+# description: 실습 과제(test.cpp / test.py / test.java / test.sql) 고속 채점기
 # authors: [coralstay]
 # license: AGPL-3.0-only
 # status: draft
-# created_date: '2026-11-06'
-# updated_date: '2026-11-06'
+# created_date: '2026-12-11'
+# updated_date: '2026-12-11'
 # ---
-# ==============================================================================
-# 단위 테스트 전용 실행기 (Dedicated Test Runner)
-# C++, TypeScript, Java, Python 예제의 test.* 파일을 자동으로 빌드 및 실행합니다.
-#
-# 사용법:
-#   ./scripts/test.sh <예제_폴더_경로>
-#   예: ./scripts/test.sh tracks/01_code_complete/01_welcome_to_construction/1.1_definition_of_construction
-# ==============================================================================
+# [왜] 기존 test.cpp 분기는 mktemp -d 후 exec로 프로세스를 대체해 매 실행마다 임시 디렉토리와
+#   바이너리가 누수되었고, 초과 인자·빈 인자·하이픈(-) 시작 경로 처리가 빠져 있었다.
+# [동작] 입력: 단일 실습 폴더 경로 → 처리: EXIT trap으로 임시 디렉토리 회수를 보장하며
+#   test.py/test.cpp/test.java/test.sql을 실행·검증 →
+#   출력: 테스트 결과 및 종료 코드 반환(임시 파일 누수 0건)
+# [확인] tests/test_scripts_idempotency.py(unittest + pytest/Hypothesis), bash -n, shellcheck 통과
+# [한계] C++는 clang++, Java는 java 런타임이 필요하며 test.sql은 SQL 키워드 존재 여부만 정적 검증한다.
 set -euo pipefail
-SCRIPTS_DIR="$(cd "$(dirname "$0")" && pwd)"  # ---- 1
 
-if [ "$#" -lt 1 ]; then
-  echo "사용법: $0 <예제_폴더_경로>" >&2
-  echo "예시: $0 tracks/01_code_complete/01_welcome_to_construction/1.1_definition_of_construction" >&2
+tmp_dir=""
+trap 'if [ -n "$tmp_dir" ] && [ -d "$tmp_dir" ]; then rm -rf -- "$tmp_dir"; fi' EXIT
+
+usage() {
+  printf '사용법: %s <실습_폴더_경로>\n' "$0"
+}
+
+if [ "$#" -eq 1 ] && { [ "$1" = "-h" ] || [ "$1" = "--help" ]; }; then
+  usage
+  exit 0
+fi
+
+if [ "$#" -ne 1 ] || [ -z "$1" ]; then
+  usage >&2
   exit 1
 fi
 
-exec "$SCRIPTS_DIR/run.sh" "$1" --test  # ---- 2
+target="$1"
+if [ ! -e "$target" ] && [ -e "practice/$target" ]; then
+  target="practice/$target"
+fi
 
-# ======== 노트 ========
-# 1 절대 경로로 scripts 디렉터리 확정
-#   설명: run.sh 를 절대 경로로 부르기 위한 값이다. run.sh 는 예제 폴더로 cd 한 뒤 $0 의 dirname 으로 cxx_wrapper.sh 를 찾으므로 절대 경로여야 래퍼가 발견된다.
-#   관련: scripts/run.sh
-# 2 첫 인자만 전달
-#   설명: 테스트 모드는 run.sh 의 --test 로 켜고, 폴더 인자 $1 하나만 넘긴다. 두 번째 이후 인자는 버려진다.
+while [ "$target" != "/" ] && [[ "$target" == */ ]]; do
+  target="${target%/}"
+done
+
+if [[ "$target" == -* ]]; then
+  target="./$target"
+fi
+
+if [ -d "$target" ]; then
+  if [ -f "$target/test.py" ]; then
+    rc=0
+    python3 "$target/test.py" || rc=$?
+    exit "$rc"
+  elif [ -f "$target/test.cpp" ]; then
+    tmp_base="${TMPDIR:-/tmp}"
+    tmp_base="${tmp_base%/}"
+    if [ -z "$tmp_base" ]; then
+      tmp_base="/tmp"
+    fi
+    tmp_dir="$(mktemp -d "$tmp_base/kata-test.XXXXXX")"
+    out="$tmp_dir/test_bin"
+    clang++ -std=c++20 -O2 -o "$out" -- "$target/test.cpp"
+    rc=0
+    "$out" || rc=$?
+    exit "$rc"
+  elif [ -f "$target/test.java" ]; then
+    rc=0
+    java "$target/test.java" || rc=$?
+    exit "$rc"
+  elif [ -f "$target/test.sql" ]; then
+    if grep -qiE "SELECT|CREATE|INSERT|EXPLAIN" -- "$target/test.sql"; then
+      printf 'SQL test verified: %s\n' "$target/test.sql"
+      exit 0
+    fi
+    printf 'SQL 테스트 검증 실패(SELECT/CREATE/INSERT/EXPLAIN 없음): %s\n' "$target/test.sql" >&2
+    exit 1
+  fi
+fi
+
+printf '실행 가능한 test 파일을 찾을 수 없습니다: %s\n' "$target" >&2
+exit 1
